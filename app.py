@@ -188,7 +188,12 @@ with gr.Blocks(title=APP_TITLE, theme=gr.themes.Soft()) as demo:
     button = gr.Button("Generate Research Report", variant="primary")
     report = gr.Markdown()
     download = gr.File(label="Download report (Markdown)")
-    button.click(generate, inputs=[topic, files, sources, mode], outputs=[report, download])
+    button.click(
+        generate,
+        inputs=[topic, files, sources, mode],
+        outputs=[report, download],
+        show_progress="hidden",
+    )
     gr.Markdown(
         "---\n"
         "CrewAI Mode requires OPENAI_API_KEY configured in the hosting dashboard. "
